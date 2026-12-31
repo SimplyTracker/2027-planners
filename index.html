@@ -49,8 +49,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 22px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
 
@@ -60,6 +59,7 @@
       letter-spacing: 0.26em;
       text-transform: uppercase;
       color: var(--ink);
+      text-decoration: none;
     }
 
     .edition-tag {
@@ -72,6 +72,40 @@
       border: 1px solid var(--sage-border);
       padding: 4px 10px;
       border-radius: 999px;
+    }
+
+    /* Planner Navigation Strip */
+    .planner-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 0 18px;
+    }
+
+    .planner-nav a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .planner-nav a:hover {
+      color: var(--ink);
+      background: var(--oat);
+      border-color: var(--line);
+    }
+
+    .planner-nav a.active {
+      color: var(--sage-dark);
+      background: var(--sage);
+      border-color: var(--sage-border);
     }
 
     /* Main Card */
@@ -299,6 +333,74 @@
       color: var(--muted);
     }
 
+    /* More Free Planners Cross-Links */
+    .more-planners {
+      margin-top: 18px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 20px 18px;
+    }
+
+    .more-heading {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .more-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .more-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--oat);
+      border: 1px solid var(--line-light);
+      border-radius: 10px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .more-card:hover {
+      border-color: var(--sage-dark);
+      transform: translateY(-1px);
+    }
+
+    .more-card small {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+      margin-bottom: 4px;
+    }
+
+    .more-card strong {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .more-card span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+    }
+
     footer {
       text-align: center;
       margin-top: 22px;
@@ -306,6 +408,10 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
+    }
+
+    @media (max-width: 479px) {
+      .more-grid { grid-template-columns: 1fr; }
     }
 
     @media (min-width: 480px) {
@@ -323,9 +429,15 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div class="brand">SimplyTracker</div>
+      <a href="index.html" class="brand">SimplyTracker</a>
       <div class="edition-tag">Free 2027 PDF</div>
     </header>
+
+    <nav class="planner-nav" aria-label="Planners">
+      <a href="index.html" class="active">2027 Budget</a>
+      <a href="workout-planner.html">Workout &amp; Meal Prep</a>
+      <a href="habit-tracker.html">Habit Tracker</a>
+    </nav>
 
     <main class="card">
       <div class="kicker">Minimalist Financial System</div>
@@ -387,6 +499,22 @@
         <span>&#10003; No Credit Card Needed</span>
       </div>
     </main>
+
+    <section class="more-planners" aria-label="More Free 2027 Planners">
+      <div class="more-heading">Complete Your 2027 Binder</div>
+      <div class="more-grid">
+        <a href="workout-planner.html" class="more-card">
+          <small>Fitness &amp; Nutrition</small>
+          <strong>30-Day Workout &amp; Meal Prep</strong>
+          <span>Free 5-Page PDF &rarr;</span>
+        </a>
+        <a href="habit-tracker.html" class="more-card">
+          <small>Daily Consistency</small>
+          <strong>2027 Habit Tracker &amp; Reset</strong>
+          <span>Free 5-Page PDF &rarr;</span>
+        </a>
+      </div>
+    </section>
 
     <footer>
       &copy; 2027 SimplyTracker &middot; Studio Stationery
