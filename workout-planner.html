@@ -78,6 +78,7 @@
       display: flex;
       gap: 18px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
@@ -302,23 +303,29 @@
       color: var(--ink-soft);
     }
 
-    /* Cross-link to Budget Planner */
+    /* Cross-links to Budget & Habit Planners */
+    .cross-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
     .cross-link {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 22px 24px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 16px;
-      flex-wrap: wrap;
     }
 
     .cross-link h3 {
       font-family: var(--serif);
       font-size: 24px;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .cross-link p {
@@ -371,6 +378,7 @@
       <nav class="nav-links" aria-label="Planners">
         <a href="index.html">2027 Budget Planner</a>
         <a href="workout-planner.html" class="active">Workout &amp; Meal Prep</a>
+        <a href="habit-tracker.html">Habit Tracker</a>
       </nav>
     </div>
   </header>
@@ -452,12 +460,21 @@
       </div>
     </section>
 
-    <section class="cross-link">
-      <div>
-        <h3>Looking for the 2027 Budget Planner?</h3>
-        <p>Grab our free 6-page monthly budget, bill matrix, and savings challenge bundle too.</p>
+    <section class="cross-grid" aria-label="More Free 2027 Planners">
+      <div class="cross-link">
+        <div>
+          <h3>2027 Budget &amp; Savings Planner</h3>
+          <p>Grab our free 6-page monthly budget, bill matrix, and savings challenge bundle.</p>
+        </div>
+        <a class="outline-btn" href="index.html">View Budget Planner &rarr;</a>
       </div>
-      <a class="outline-btn" href="index.html">View Budget Planner &rarr;</a>
+      <div class="cross-link">
+        <div>
+          <h3>2027 Habit Tracker &amp; Reset</h3>
+          <p>Stay on track with our free 5-page streak grid, daily time-block schedule, and AM/PM routines.</p>
+        </div>
+        <a class="outline-btn" href="habit-tracker.html">View Habit Tracker &rarr;</a>
+      </div>
     </section>
   </main>
 
